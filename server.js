@@ -20,10 +20,13 @@ function generateSensorData() {
 io.on('connection', socket => {
     console.log('Client connected');
 
-    setInterval(() => {
+    const timer = setInterval(() => {
         const data = generateSensorData();
         socket.emit('sensor-data', data);
     }, 1000);
+
+    // stop sending when the client leaves
+    socket.on('disconnect', () => clearInterval(timer));
 });
 
 server.listen(3000, () => console.log('Server running at http://localhost:3000'));
